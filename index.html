@@ -34,46 +34,55 @@
       font-weight: 400;
       color: var(--grey);
       background: var(--offwhite);
-      line-height: 1.55;
+      line-height: 1.45;
+      font-size: 15px;
     }
     .wrap { max-width: 1080px; margin: 0 auto; padding: 0 max(5vw, 16px); }
     header { padding: 24px 0 8px; }
     header img { height: 32px; display: block; }
-    .hero { padding: 40px 0 32px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
-    h1 { font-weight: 400; font-size: clamp(32px, 4.6vw, 48px); line-height: 1.08; letter-spacing: -0.01em; margin: 0 0 16px; }
-    h2 { font-weight: 400; font-size: 26px; margin: 0 0 12px; }
-    h3 { font-weight: 700; font-size: 17px; margin: 0 0 6px; }
-    p { margin: 0 0 12px; max-width: 62ch; }
+    .hero { padding: 12px 0 20px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: start; }
+    h1 { font-weight: 400; font-size: clamp(26px, 3.2vw, 36px); line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 10px; }
+    h2 { font-weight: 400; font-size: 20px; margin: 0 0 10px; }
+    h3 { font-weight: 700; font-size: 15px; margin: 0 0 4px; line-height: 1.3; }
+    p { margin: 0 0 8px; max-width: 70ch; }
     /* Une seule langue affichée : FR par défaut, bouton EN / FR en haut à droite */
     html[lang="fr"] [lang="en"], html[lang="en"] [lang="fr"] { display: none !important; }
-    header.wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 4px; }
-    .lang-btn { margin-left: auto; font: 700 14px/1 Archivo, Arial, sans-serif; letter-spacing: .04em; color: var(--grey); background: var(--white); border: 2px solid var(--grey); border-radius: 999px; padding: 9px 16px; cursor: pointer; min-width: 56px; }
+    header.wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 0; }
+    .lang-btn { margin-left: auto; font: 700 14px/1 Archivo, Arial, sans-serif; letter-spacing: .04em; color: var(--grey); background: var(--white); border: 2px solid var(--grey); border-radius: 999px; padding: 7px 14px; cursor: pointer; min-width: 52px; }
     .lang-btn:hover { background: var(--grey); color: var(--white); }
     .lang-btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
-    .card { background: var(--white); border-radius: 14px; padding: 24px; }
+    .card { background: var(--white); border-radius: 12px; padding: 16px 18px; }
+    .card p:last-of-type { margin-bottom: 4px; }
     .start { border: 2px solid var(--teal); }
-    .start strong { display: block; font-size: 18px; margin-bottom: 6px; }
-    .arrow { display: inline-block; margin-top: 8px; font-weight: 700; color: var(--teal); }
-    .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding-bottom: 32px; }
-    .step { background: var(--white); border-radius: 14px; padding: 20px; border-top: 6px solid var(--teal); }
+    .start strong { display: block; font-size: 16px; margin-bottom: 6px; line-height: 1.3; }
+    .start p { font-size: 14px; }
+    .arrow { display: inline-block; margin-top: 2px; font-weight: 700; color: var(--teal); }
+    .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding-bottom: 16px; }
+    .step { background: var(--white); border-radius: 12px; padding: 12px 14px; border-top: 4px solid var(--teal); font-size: 13.5px; }
+    .step p { margin: 0; }
     .step:nth-child(2) { border-top-color: var(--green); }
     .step:nth-child(3) { border-top-color: var(--orange); }
     .step:nth-child(4) { border-top-color: var(--teal-light); }
-    .num { font-family: Merriweather, Georgia, serif; font-weight: 700; font-size: 28px; line-height: 1; margin-bottom: 10px; display: block; }
+    .num { font-family: Merriweather, Georgia, serif; font-weight: 700; font-size: 17px; line-height: 1.15; float: left; margin-right: 8px; }
     code { background: var(--offwhite); padding: 2px 6px; border-radius: 4px; font-size: 13px; overflow-wrap: anywhere; }
-    .console { background: var(--grey); color: var(--white); border-radius: 14px; padding: 24px; margin-bottom: 32px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; align-items: center; }
-    .console p { color: var(--white); }
-    .mock { background: #26252A; border-radius: 10px; padding: 14px; font-size: 13px; overflow-x: auto; }
+    .console { background: var(--grey); color: var(--white); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; align-items: center; }
+    .console p { color: var(--white); font-size: 14px; margin: 0; }
+    .mock { background: #26252A; border-radius: 10px; padding: 8px 10px; font-size: 12px; line-height: 1.3; overflow-x: auto; }
     .mock table { width: 100%; border-collapse: collapse; min-width: 420px; }
-    .mock th { text-align: left; color: #b9b9b2; font-weight: 400; padding: 6px 8px; border-bottom: 1px solid #4a4a47; }
-    .mock td { padding: 7px 8px; border-bottom: 1px solid #3a3a37; color: var(--white); }
+    .mock th { text-align: left; color: #b9b9b2; font-weight: 400; padding: 4px 8px; border-bottom: 1px solid #4a4a47; }
+    .mock td { padding: 5px 8px; border-bottom: 1px solid #3a3a37; color: var(--white); }
     .mock tr.hl td { background: rgba(4, 136, 138, .35); }
     .mock tr.hl td:last-child { outline: 2px solid var(--green); outline-offset: -2px; }
-    .note { background: var(--white); border-left: 6px solid var(--orange); border-radius: 10px; padding: 16px 20px; margin-bottom: 40px; }
-    footer { padding: 24px 0 120px; font-size: 13px; color: #5e5e5a; }
-    @media (max-width: 860px) {
-      .hero, .console { grid-template-columns: 1fr; }
+    .note { background: var(--white); border-left: 5px solid var(--orange); border-radius: 10px; padding: 12px 16px; margin-bottom: 12px; font-size: 14px; }
+    .note p { margin: 0; max-width: none; }
+    footer { padding: 8px 0 90px; font-size: 12px; color: #5e5e5a; }
+    @media (max-width: 980px) {
       .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mock th:nth-child(2), .mock td:nth-child(2) { display: none; }
+      .mock table { min-width: 0; }
+    }
+    @media (max-width: 680px) {
+      .hero, .console { grid-template-columns: 1fr; gap: 14px; }
     }
     @media (max-width: 520px) {
       .steps { grid-template-columns: 1fr; }
@@ -131,8 +140,8 @@
         <span class="num">4</span>
         <h3 lang="fr">Le matériel, si besoin</h3>
         <h3 lang="en">Hardware, if needed</h3>
-        <p lang="fr">La référence des téléphones trouvée sur notre site internet, ainsi que le numéro EORI et le numéro de TVA intracommunautaire de l'entité destinataire, pour le dédouanement et la livraison.</p>
-        <p lang="en">The phone reference from our website, and the EORI and EU VAT numbers of the receiving entity, for customs clearance and delivery.</p>
+        <p lang="fr">La référence des téléphones (site 8x8), puis le numéro EORI et la TVA intracommunautaire de l'entité destinataire, pour le dédouanement.</p>
+        <p lang="en">The phone reference (8x8 website), then the EORI and EU VAT numbers of the receiving entity, for customs clearance.</p>
       </div>
     </section>
 
