@@ -5,7 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Page réservée aux clients 8x8 en contrat direct : ne pas indexer -->
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>Commande d'add-ons 8x8 | 8x8 add-on orders</title>
+  <title>Commande d'add-ons 8x8</title>
+  <script>
+    // Langue de la page : FR par défaut ; ?lang=en ou choix mémorisé.
+    (function () {
+      var l = "fr";
+      try { var q = new URLSearchParams(location.search).get("lang"); if (q === "en" || q === "fr") l = q; else { var s = localStorage.getItem("paulo_lang"); if (s === "en" || s === "fr") l = s; } } catch (e) {}
+      document.documentElement.lang = l;
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;700&display=swap" rel="stylesheet">
@@ -36,7 +44,12 @@
     h2 { font-weight: 400; font-size: 26px; margin: 0 0 12px; }
     h3 { font-weight: 700; font-size: 17px; margin: 0 0 6px; }
     p { margin: 0 0 12px; max-width: 62ch; }
-    .en { color: #5e5e5a; font-size: 15px; }
+    /* Une seule langue affichée : FR par défaut, bouton EN / FR en haut à droite */
+    html[lang="fr"] [lang="en"], html[lang="en"] [lang="fr"] { display: none !important; }
+    header.wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 4px; }
+    .lang-btn { margin-left: auto; font: 700 14px/1 Archivo, Arial, sans-serif; letter-spacing: .04em; color: var(--grey); background: var(--white); border: 2px solid var(--grey); border-radius: 999px; padding: 9px 16px; cursor: pointer; min-width: 56px; }
+    .lang-btn:hover { background: var(--grey); color: var(--white); }
+    .lang-btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
     .card { background: var(--white); border-radius: 14px; padding: 24px; }
     .start { border: 2px solid var(--teal); }
     .start strong { display: block; font-size: 18px; margin-bottom: 6px; }
@@ -50,7 +63,6 @@
     code { background: var(--offwhite); padding: 2px 6px; border-radius: 4px; font-size: 13px; overflow-wrap: anywhere; }
     .console { background: var(--grey); color: var(--white); border-radius: 14px; padding: 24px; margin-bottom: 32px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; align-items: center; }
     .console p { color: var(--white); }
-    .console .en { color: #cfcfc8; }
     .mock { background: #26252A; border-radius: 10px; padding: 14px; font-size: 13px; overflow-x: auto; }
     .mock table { width: 100%; border-collapse: collapse; min-width: 420px; }
     .mock th { text-align: left; color: #b9b9b2; font-weight: 400; padding: 6px 8px; border-bottom: 1px solid #4a4a47; }
@@ -72,83 +84,112 @@
   <header class="wrap">
     <!-- Logo officiel à déposer dans assets/8x8-logo.svg (version dark grey). Ne pas retaper le logo en texte. -->
     <img src="assets/8x8-logo.svg" alt="8x8" onerror="this.style.display='none'">
+    <button type="button" class="lang-btn" id="langBtn" aria-label="Switch to English">EN</button>
   </header>
 
   <main class="wrap">
     <section class="hero">
       <div>
-        <h1>Ajoutez des licences à votre compte 8x8, sans aller-retour.</h1>
-        <p>Paulo, notre assistant de commande, vous guide pas à pas pour préparer une demande complète d'ajout ou d'upgrade de licences. Comptez environ 5 minutes. Votre interlocuteur 8x8 vérifie la demande, puis vous recevez le bon de commande à signer par DocuSign.</p>
-        <p class="en">Paulo, our order assistant, guides you step by step to prepare a complete request to add or upgrade licences. It takes about 5 minutes. Your 8x8 contact checks the request, then you receive the order form to sign through DocuSign.</p>
+        <h1 lang="fr">Ajoutez des licences à votre compte 8x8, sans aller-retour.</h1>
+        <p lang="fr">Paulo, notre assistant de commande, vous guide pas à pas pour préparer une demande complète d'ajout ou d'upgrade de licences. Comptez environ 5 minutes. Votre interlocuteur 8x8 vérifie la demande, puis vous recevez le bon de commande à signer par DocuSign.</p>
+        <h1 lang="en">Add licences to your 8x8 account, with no back-and-forth.</h1>
+        <p lang="en">Paulo, our order assistant, guides you step by step to prepare a complete request to add or upgrade licences. It takes about 5 minutes. Your 8x8 contact checks the request, then you receive the order form to sign through DocuSign.</p>
       </div>
       <div class="card start">
-        <strong>Pour démarrer, cliquez sur Paulo en bas à droite de l'écran.</strong>
-        <p class="en">To start, click on Paulo at the bottom right of the screen.</p>
-        <p>Service réservé aux clients en contrat direct avec 8x8. Si vous commandez via un partenaire, rapprochez-vous de lui : il fera la demande via PartnerXchange.</p>
-        <p class="en">This service is for customers with a direct contract with 8x8. If you order through a partner, please contact them: they will submit the request through PartnerXchange.</p>
+        <strong lang="fr">Pour démarrer, cliquez sur Paulo en bas à droite de l'écran.</strong>
+        <strong lang="en">To start, click on Paulo at the bottom right of the screen.</strong>
+        <p lang="fr">Service réservé aux clients en contrat direct avec 8x8. Si vous commandez via un partenaire, rapprochez-vous de lui : il fera la demande via PartnerXchange.</p>
+        <p lang="en">This service is for customers with a direct contract with 8x8. If you order through a partner, please contact them: they will submit the request through PartnerXchange.</p>
         <span class="arrow">Paulo ↘</span>
       </div>
     </section>
 
-    <h2>Avant de commencer <span class="en">/ Before you start</span></h2>
+    <h2><span lang="fr">Avant de commencer</span><span lang="en">Before you start</span></h2>
     <section class="steps">
       <div class="step">
         <span class="num">1</span>
-        <h3>Le code des licences</h3>
-        <p>Copié depuis la console d'administration 8x8 (voir ci-dessous).</p>
-        <p class="en">Licence codes, copied from the 8x8 Admin Console (see below).</p>
+        <h3 lang="fr">Le code des licences</h3>
+        <h3 lang="en">Licence codes</h3>
+        <p lang="fr">Copié depuis la console d'administration 8x8 (voir ci-dessous).</p>
+        <p lang="en">Copied from the 8x8 Admin Console (see below).</p>
       </div>
       <div class="step">
         <span class="num">2</span>
-        <h3>Les sites et l'entité</h3>
-        <p>L'adresse de chaque site, puis le SIRET et la raison sociale de l'entité qui passe la commande.</p>
-        <p class="en">The address of each site, then the company number and name of the entity placing the order.</p>
+        <h3 lang="fr">Les sites et l'entité</h3>
+        <h3 lang="en">Sites and entity</h3>
+        <p lang="fr">L'adresse de chaque site, puis le SIRET et la raison sociale de l'entité qui passe la commande.</p>
+        <p lang="en">The address of each site, then the company number and name of the entity placing the order.</p>
       </div>
       <div class="step">
         <span class="num">3</span>
-        <h3>Le signataire</h3>
-        <p>Nom, email et fonction de la personne qui signera le bon de commande.</p>
-        <p class="en">Name, email and job title of the person who will sign.</p>
+        <h3 lang="fr">Le signataire</h3>
+        <h3 lang="en">The signatory</h3>
+        <p lang="fr">Nom, email et fonction de la personne qui signera le bon de commande.</p>
+        <p lang="en">Name, email and job title of the person who will sign.</p>
       </div>
       <div class="step">
         <span class="num">4</span>
-        <h3>Le matériel, si besoin</h3>
-        <p>La référence des téléphones trouvée sur notre site internet.</p>
-        <p class="en">For hardware: the phone reference from our website.</p>
+        <h3 lang="fr">Le matériel, si besoin</h3>
+        <h3 lang="en">Hardware, if needed</h3>
+        <p lang="fr">La référence des téléphones trouvée sur notre site internet, ainsi que le numéro EORI et le numéro de TVA intracommunautaire de l'entité destinataire, pour le dédouanement et la livraison.</p>
+        <p lang="en">The phone reference from our website, and the EORI and EU VAT numbers of the receiving entity, for customs clearance and delivery.</p>
       </div>
     </section>
 
     <section class="console">
       <div>
-        <h2>Où trouver le code de licence ?</h2>
-        <p>Dans la console d'administration 8x8, ouvrez <b>Licences</b>, dépliez le produit avec la flèche à gauche, puis copiez en totalité le texte de la colonne <b>Description</b> sur la ligne du pays concerné.</p>
-        <p class="en">In the 8x8 Admin Console, open <b>Licenses</b>, expand the product with the arrow on the left, then copy in full the text of the <b>Description</b> column on the line of the relevant country.</p>
+        <h2 lang="fr">Où trouver le code de licence ?</h2>
+        <h2 lang="en">Where to find the licence code?</h2>
+        <p lang="fr">Dans la console d'administration 8x8, ouvrez <b>Licences</b>, dépliez le produit avec la flèche à gauche, puis copiez en totalité le texte de la colonne <b>Description</b> sur la ligne du pays concerné.</p>
+        <p lang="en">In the 8x8 Admin Console, open <b>Licenses</b>, expand the product with the arrow on the left, then copy in full the text of the <b>Description</b> column on the line of the relevant country.</p>
       </div>
-      <div class="mock" aria-label="Exemple de la page Licences de la console">
+      <div class="mock" data-aria-fr="Exemple de la page Licences de la console" data-aria-en="Example of the Licenses page of the console" aria-label="Exemple de la page Licences de la console">
         <table>
-          <thead><tr><th>Licence</th><th>Attribution annulée / Total</th><th>Description</th></tr></thead>
+          <thead><tr><th><span lang="fr">Licence</span><span lang="en">License</span></th><th><span lang="fr">Attribution annulée / Total</span><span lang="en">Unassigned / Total</span></th><th>Description</th></tr></thead>
           <tbody>
             <tr><td>▾ XF International</td><td>0 / 9</td><td>Includes 1 DID, Mobile Application…</td></tr>
             <tr class="hl"><td>&nbsp;&nbsp;France</td><td></td><td>XF International-VOSVC0232-02ROW-FR</td></tr>
-            <tr><td>&nbsp;&nbsp;Allemagne</td><td></td><td>XF International-VOSVC0232-02ROW-DE</td></tr>
-            <tr><td>&nbsp;&nbsp;Royaume-Uni</td><td></td><td>XF International-VOSVC0232-02ROW-GB</td></tr>
+            <tr><td>&nbsp;&nbsp;<span lang="fr">Allemagne</span><span lang="en">Germany</span></td><td></td><td>XF International-VOSVC0232-02ROW-DE</td></tr>
+            <tr><td>&nbsp;&nbsp;<span lang="fr">Royaume-Uni</span><span lang="en">United Kingdom</span></td><td></td><td>XF International-VOSVC0232-02ROW-GB</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
     <section class="note">
-      <h3>Bon à savoir / Good to know</h3>
-      <p>Les ajouts de licences passent par un bon de commande, pas par un achat en ligne. Le document à signer arrive par email via DocuSign : pensez à vérifier vos courriers indésirables. Une signature manuscrite ne peut pas être acceptée. N'envoyez aucune pièce d'identité ni document dans le chat.</p>
-      <p class="en">Licence additions go through an order form, not an online purchase. The document to sign arrives by email through DocuSign: please check your spam folder. A handwritten signature cannot be accepted. Do not send any ID or document in the chat.</p>
+      <h3><span lang="fr">Bon à savoir</span><span lang="en">Good to know</span></h3>
+      <p lang="fr">Les ajouts de licences passent par un bon de commande, pas par un achat en ligne. Le document à signer arrive par email via DocuSign : pensez à vérifier vos courriers indésirables. Une signature manuscrite ne peut pas être acceptée. N'envoyez aucune pièce d'identité ni document dans le chat.</p>
+      <p lang="en">Licence additions go through an order form, not an online purchase. The document to sign arrives by email through DocuSign: please check your spam folder. A handwritten signature cannot be accepted. Do not send any ID or document in the chat.</p>
     </section>
   </main>
 
   <footer class="wrap">
-    © 8x8, Inc. 2026. Tous droits réservés. 8x8® est une marque déposée de 8x8, Inc.
+    <span lang="fr">© 8x8, Inc. 2026. Tous droits réservés. 8x8® est une marque déposée de 8x8, Inc.</span>
+    <span lang="en">© 8x8, Inc. 2026. All rights reserved. 8x8® is a registered trademark of 8x8, Inc.</span>
   </footer>
 
   <!-- Widget AI Studio : agent AIS-28 (Paul Add-Ons - Paulo), widget wgt_sand_2c93f7f3 -->
+  <script>
+    // Bouton EN / FR : bascule toute la page ; le chat Paulo reste bilingue.
+    (function () {
+      var btn = document.getElementById("langBtn");
+      var titles = { fr: "Commande d'add-ons 8x8", en: "8x8 add-on orders" };
+      function apply(l) {
+        document.documentElement.lang = l;
+        document.title = titles[l];
+        btn.textContent = l === "fr" ? "EN" : "FR";
+        btn.setAttribute("aria-label", l === "fr" ? "Switch to English" : "Passer en français");
+        document.querySelectorAll("[data-aria-" + l + "]").forEach(function (el) { el.setAttribute("aria-label", el.getAttribute("data-aria-" + l)); });
+      }
+      apply(document.documentElement.lang === "en" ? "en" : "fr");
+      btn.addEventListener("click", function () {
+        var l = document.documentElement.lang === "fr" ? "en" : "fr";
+        apply(l);
+        try { localStorage.setItem("paulo_lang", l); } catch (e) {}
+      });
+    })();
+  </script>
+
   <ai-studio-widget widget-id="wgt_sand_2c93f7f3"></ai-studio-widget>
   <script src="https://widget.8x8.studio/v1/ai-studio-widget.js" async></script>
 </body>
